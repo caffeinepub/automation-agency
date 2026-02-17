@@ -1,0 +1,86 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T22:04:55.258Z",
+  "summary": "Diff adds a Motoko backend actor with principal-scoped storage for clients/workflows/runs and a React frontend with Internet Identity auth hook, app layout/sidebar navigation, client/workflow/run forms, and workflow templates + warm charcoal/amber theme. Several requested UX features (notably search/filter/sort and explicit validation errors) are not evidenced in the shown diff. Diff also introduces unrequested access-control/admin-token initialization and user profile features.",
+  "missing_requirements": [
+    {
+      "id": "REQ-8",
+      "requirement": "Add search/filter/sort UX for Clients and Workflows (text search by client name; filter workflows by category/status; sort workflows by updatedAt).",
+      "reason": "No evidence of any search input, filtering controls, or sorting logic in the provided frontend component diffs; the WorkflowsList only aggregates and displays workflows.",
+      "evidence": [
+        "frontend/src/components/workflows/WorkflowsList.tsx",
+        "frontend/src/components/clients/ClientForm.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "UI shows validation errors for missing required fields (at least client name).",
+      "reason": "ClientForm prevents submit when name is blank and uses HTML `required`, but there is no explicit validation error messaging shown (e.g., inline error text or toast) when the field is missing.",
+      "evidence": [
+        "frontend/src/components/clients/ClientForm.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Custom access-control system initialized via a secret admin token URL parameter and backend authorization mixins/roles.",
+      "reason": "BuildRequest only specifies Internet Identity auth and per-principal data scoping; it does not request an admin token, secret URL parameter, or a separate access-control/permission system.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "User profile creation flow (profile setup modal, user profile storage, user avatar menu driven by profile).",
+      "reason": "BuildRequest requirements focus on clients/workflows/templates/runs/settings and II auth; user profiles are not requested.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/auth/ProfileSetupModal.tsx",
+        "frontend/src/components/auth/UserMenu.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
+    "frontend/src/components/auth/UserMenu.tsx",
+    "frontend/src/components/clients/ClientForm.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/components/layout/SidebarNav.tsx",
+    "frontend/src/components/runs/RunEntryForm.tsx",
+    "frontend/src/components/runs/RunsList.tsx",
+    "frontend/src/components/workflows/WorkflowForm.tsx",
+    "frontend/src/components/workflows/WorkflowsList.tsx",
+    "frontend/src/components/workflows/integration/CustomScriptConfigFields.tsx",
+    "frontend/src/components/workflows/integration/IntegrationConfigHelp.tsx",
+    "frontend/src/components/workflows/integration/WebhookConfigFields.tsx",
+    "frontend/src/data/workflowTemplates.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AuthLandingPage.tsx",
+    "frontend/src/pages/ClientDetailPage.tsx",
+    "frontend/src/pages/ClientsPage.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/RunsPage.tsx",
+    "frontend/src/pages/SettingsPage.tsx",
+    "frontend/src/pages/TemplatesPage.tsx",
+    "frontend/src/pages/WorkflowDetailPage.tsx",
+    "frontend/src/pages/WorkflowsPage.tsx",
+    "frontend/src/router.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

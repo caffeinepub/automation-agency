@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build “Automation Agency”, a platform that helps businesses set up AI-powered automation workflows (e.g., email automation, invoicing, lead generation) using integrations like Zapier or custom scripts.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal geometric logo mark with interlocking nodes and lines, warm charcoal + amber accents (automation-agency-logo.dim_512x512.png)\n- Wide hero illustration of abstract workflow blocks connected by arrows on an off-white background, charcoal and amber palette (automation-hero.dim_1600x900.png)\n- Set of three simple monochrome category icons: email, invoice, lead funnel (category-icons-set.dim_768x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-the-core-app-ia-and-navigation-for-an-automation-agency-platform-with-pages-for-dashboard-clients-workflows-workflow-templates-email-automation-invoicing-automation-lead-generation-automation-runs-logs-and-settings",
+      "title": "Create the core app IA and navigation for an “Automation Agency” platform with pages for: Dashboard, Clients, Workflows, Workflow Templates (Email Automation, Invoicing Automation, Lead Generation Automation), Runs/Logs, and Settings.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-internet-identity-sign-in-and-sign-out-and-restrict-all-app-data-clients-workflows-runs-logs-to-the-authenticated-user-principal",
+      "title": "Implement Internet Identity sign-in and sign-out, and restrict all app data (clients, workflows, runs/logs) to the authenticated user (principal).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-backend-data-models-and-crud-apis-for-managing-clients-e-g-name-contact-email-notes-createdat-updatedat",
+      "title": "Add backend data models and CRUD APIs for managing Clients (e.g., name, contact email, notes, createdAt, updatedAt).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-backend-data-models-and-crud-apis-for-managing-workflows-linked-to-a-client-including-name-category-email-automation-invoicing-automation-lead-generation-automation-status-draft-active-paused-description-integration-type-webhook-custom-script-integration-config-stored-as-text-fields-createdat-updatedat",
+      "title": "Add backend data models and CRUD APIs for managing Workflows linked to a Client, including: name, category (Email Automation | Invoicing Automation | Lead Generation Automation), status (Draft | Active | Paused), description, integration type (Webhook | Custom Script), integration config (stored as text fields), createdAt, updatedAt.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-built-in-workflow-templates-for-the-three-requested-categories-email-automation-invoicing-automation-lead-generation-automation-that-users-can-select-to-prefill-a-new-workflow-name-description-suggested-steps-config-placeholders",
+      "title": "Provide built-in Workflow Templates for the three requested categories (Email Automation, Invoicing Automation, Lead Generation Automation) that users can select to prefill a new workflow (name, description, suggested steps/config placeholders).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-workflow-setup-ui-that-captures-integration-details-for-a-webhook-based-automations-e-g-external-webhook-url-http-method-headers-sample-payload-and-b-custom-script-automations-script-name-script-body-pseudocode-required-secrets-as-placeholders-without-executing-external-tools-from-the-canister",
+      "title": "Implement a “Workflow Setup” UI that captures integration details for (a) Webhook-based automations (e.g., external webhook URL, HTTP method, headers, sample payload) and (b) Custom Script automations (script name, script body/pseudocode, required secrets as placeholders), without executing external tools from the canister.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-runs-logs-feature-that-lets-users-manually-record-a-workflow-run-e-g-start-time-end-time-status-success-failed-notes-and-optional-output-text-and-view-run-history-per-workflow-and-across-all-workflows",
+      "title": "Add a “Runs/Logs” feature that lets users manually record a workflow run (e.g., start time, end time, status: Success/Failed, notes, and optional output text) and view run history per workflow and across all workflows.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-search-filter-sort-ux-for-clients-and-workflows-e-g-text-search-by-name-filter-by-workflow-category-and-status-sort-by-updatedat",
+      "title": "Add search/filter/sort UX for Clients and Workflows (e.g., text search by name, filter by workflow category and status, sort by updatedAt).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-consistent-distinctive-visual-theme-for-the-app-colors-typography-spacing-and-component-styling-suitable-for-a-professional-automation-consultancy-apply-it-across-all-pages-using-tailwind-existing-ui-components-compose-do-not-edit-read-only-ui-sources",
+      "title": "Add a consistent, distinctive visual theme for the app (colors, typography, spacing, and component styling) suitable for a professional automation consultancy; apply it across all pages using Tailwind + existing UI components (compose, do not edit read-only UI sources).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create Automation Agency app for businesses to set up AI/automation workflows",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Workflow setup for email automation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Workflow setup for invoicing automation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Workflow setup for lead generation automation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Support integrations via Zapier and/or custom scripts for automations",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Automation Agency",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
