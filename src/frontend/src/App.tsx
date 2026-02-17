@@ -10,7 +10,16 @@ const hashHistory = createHashHistory();
 const router = createRouter({
   routeTree,
   history: hashHistory,
-  context: { isAuthenticated: false, loginStatus: 'idle' as const }
+  context: { isAuthenticated: false, loginStatus: 'initializing' as const },
+  defaultNotFoundComponent: () => {
+    // This should never be reached due to notFoundComponent on rootRoute
+    // but provides a fallback just in case
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <p>Page not found</p>
+      </div>
+    );
+  }
 });
 
 declare module '@tanstack/react-router' {

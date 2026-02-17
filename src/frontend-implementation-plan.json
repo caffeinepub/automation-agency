@@ -1,398 +1,61 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Automation Agency: Client onboarding + automation workflow management (Frontend)",
+  "title": "Routing fallback and index loading state fixes for deployed SPA",
   "requirements": [
     {
-      "id": "REQ-1",
-      "summary": "Create core information architecture and navigation with routes/pages for Dashboard, Clients, Workflows, Workflow Templates, Runs/Logs, and Settings.",
+      "id": "REQ-10",
+      "summary": "Add reliable SPA fallback routing for unknown paths and prevent generic “No page found” by using an in-app Not Found experience and resilient direct navigation behavior.",
       "acceptanceCriteria": [
-        "App has a clear navigation structure with routes/pages for Dashboard, Clients, Workflows, Templates, Runs/Logs, and Settings.",
-        "All user-facing text is in English."
+        "Opening the production/preview app at the base URL loads the app and routes the user to the appropriate page (Auth landing when logged out, Dashboard when logged in) without showing “No page found”.",
+        "Navigating to an invalid URL path (e.g., /some/unknown/path) does not strand the user on a generic router error; the user is redirected to a valid route OR shown a dedicated in-app Not Found page with a button/link to return to /auth or /dashboard depending on auth state.",
+        "All existing defined routes (/auth, /dashboard, /clients, /clients/:clientId, /workflows, /workflows/:clientId/:workflowId, /templates, /runs, /settings) remain reachable via the sidebar/links and by direct navigation (deep links) without hitting “No page found”."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/App.tsx",
+          "path": "frontend/src/pages/NotFoundPage.tsx",
           "operation": "create",
-          "description": "Create the app shell that wires authentication gating + router + global layout so the required pages are navigable."
-        },
-        {
-          "path": "frontend/src/router.tsx",
-          "operation": "create",
-          "description": "Add app routing (e.g., hash-based routing for ICP compatibility) with routes for Dashboard, Clients, Workflows, Templates, Runs/Logs, and Settings, plus not-found handling."
-        },
-        {
-          "path": "frontend/src/components/layout/AppLayout.tsx",
-          "operation": "create",
-          "description": "Create a consistent layout component that includes top bar + sidebar navigation links to all required pages; compose existing UI components (do not edit read-only UI sources)."
-        },
-        {
-          "path": "frontend/src/components/layout/SidebarNav.tsx",
-          "operation": "create",
-          "description": "Create the navigation UI (links to Dashboard, Clients, Workflows, Templates, Runs/Logs, Settings) and highlight active route; compose existing UI components (do not edit read-only UI sources)."
-        },
-        {
-          "path": "frontend/src/pages/DashboardPage.tsx",
-          "operation": "create",
-          "description": "Create the Dashboard page with at-a-glance summary sections (clients count, workflows count, recent runs) using backend reads and consistent layout."
-        },
-        {
-          "path": "frontend/src/pages/ClientsPage.tsx",
-          "operation": "create",
-          "description": "Create the Clients list + actions entry page (list, search, create) and wire navigation to a client detail view."
-        },
-        {
-          "path": "frontend/src/pages/ClientDetailPage.tsx",
-          "operation": "create",
-          "description": "Create a client detail page that shows client info, related workflows list, and actions to edit/archive/delete the client."
-        },
-        {
-          "path": "frontend/src/pages/WorkflowsPage.tsx",
-          "operation": "create",
-          "description": "Create a Workflows list page that supports selecting a client context and browsing workflows across clients as needed by the IA."
-        },
-        {
-          "path": "frontend/src/pages/WorkflowDetailPage.tsx",
-          "operation": "create",
-          "description": "Create a workflow detail view that supports editing workflow metadata, status changes, and viewing associated run history."
-        },
-        {
-          "path": "frontend/src/pages/TemplatesPage.tsx",
-          "operation": "create",
-          "description": "Create the Workflow Templates page listing the three required template categories and entry points into the new workflow flow."
-        },
-        {
-          "path": "frontend/src/pages/RunsPage.tsx",
-          "operation": "create",
-          "description": "Create a global Runs/Logs page that shows run history across workflows and allows filtering by workflow."
-        },
-        {
-          "path": "frontend/src/pages/SettingsPage.tsx",
-          "operation": "create",
-          "description": "Create a Settings page for profile (name) management and sign-out."
-        }
-      ]
-    },
-    {
-      "id": "REQ-2",
-      "summary": "Implement Internet Identity sign-in/sign-out gating and ensure app data views are only accessible when authenticated.",
-      "acceptanceCriteria": [
-        "Unauthenticated users see a sign-in prompt and cannot access app data.",
-        "Authenticated users only see and can mutate their own records (scoped by principal).",
-        "Sign-out clears the session and returns user to the sign-in prompt/landing."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/AuthLandingPage.tsx",
-          "operation": "create",
-          "description": "Create an unauthenticated landing/sign-in prompt page that uses the authorization component's Internet Identity flow; verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/components/auth/AuthGate.tsx",
-          "operation": "create",
-          "description": "Create an auth gate wrapper that blocks access to all app routes when not authenticated and renders the sign-in landing; use the authorization component guidance for authenticated vs guest behavior; verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/components/auth/ProfileSetupModal.tsx",
-          "operation": "create",
-          "description": "Create a first-login modal that prompts for a human-readable name and saves it via getCallerUserProfile/saveCallerUserProfile per the authorization component guidance; prevent modal flash using the recommended query state pattern; verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/components/auth/UserMenu.tsx",
-          "operation": "create",
-          "description": "Create a user menu in the app header showing the user's saved profile name (not principal) and providing sign-out; clear react-query cache on logout per authorization component guidance; verify the component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
-          "operation": "create",
-          "description": "Add a react-query hook to load the current user profile (getCallerUserProfile) and provide loading/ready flags that avoid UI flashing; verify the authorization component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/hooks/useSignOut.ts",
-          "operation": "create",
-          "description": "Add a small hook that calls Internet Identity clear() and clears cached application data (react-query) to ensure sign-out returns to the auth landing; verify the authorization component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Wire AuthGate around the router/layout so all data pages are inaccessible when unauthenticated; ensure sign-out returns to the auth landing."
-        }
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "summary": "Add frontend CRUD UI for Clients (create/list/view/update/archive/delete) with validation and authenticated scoping.",
-      "acceptanceCriteria": [
-        "Users can create, list, view, update, and archive/delete clients.",
-        "Client list is scoped to the authenticated principal.",
-        "UI shows validation errors for missing required fields (at least client name)."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/hooks/clients/useClients.ts",
-          "operation": "create",
-          "description": "Create react-query hooks for listing clients and refreshing on mutations; call backend capabilities via the existing actor from useActor."
-        },
-        {
-          "path": "frontend/src/hooks/clients/useClient.ts",
-          "operation": "create",
-          "description": "Create a react-query hook for loading a single client for detail/edit screens, with graceful handling of authorization errors."
-        },
-        {
-          "path": "frontend/src/hooks/clients/useClientMutations.ts",
-          "operation": "create",
-          "description": "Create react-query mutations for create/update/delete client actions and invalidate relevant client/workflow queries on success."
-        },
-        {
-          "path": "frontend/src/components/clients/ClientForm.tsx",
-          "operation": "create",
-          "description": "Create a client create/edit form (name required, contact email, notes) with inline validation and reusable submit/cancel actions; compose existing UI components (do not edit read-only UI sources)."
-        },
-        {
-          "path": "frontend/src/components/clients/ClientsTable.tsx",
-          "operation": "create",
-          "description": "Create a clients list/table component that renders client rows and supports searching by name (wired to REQ-8) and navigation to client detail; compose existing UI components (do not edit read-only UI sources)."
-        },
-        {
-          "path": "frontend/src/pages/ClientsPage.tsx",
-          "operation": "modify",
-          "description": "Wire the clients list, create-client dialog/section, validation messaging, and navigation to client detail using the client hooks."
-        },
-        {
-          "path": "frontend/src/pages/ClientDetailPage.tsx",
-          "operation": "modify",
-          "description": "Wire client view/edit/delete actions and show associated workflows list for that client."
-        }
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "summary": "Add frontend CRUD UI for Workflows linked to a Client, including required fields, status changes, and editable integration configuration text.",
-      "acceptanceCriteria": [
-        "Users can create, list, view, edit, and change status (Draft/Active/Paused) for workflows.",
-        "Each workflow is associated with exactly one client.",
-        "Workflow category and integration type are required fields."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/hooks/workflows/useWorkflows.ts",
-          "operation": "create",
-          "description": "Create react-query hooks for listing workflows (by client) and loading a single workflow, using the actor from useActor."
-        },
-        {
-          "path": "frontend/src/hooks/workflows/useWorkflowMutations.ts",
-          "operation": "create",
-          "description": "Create react-query mutations for create/update/delete workflows and invalidation strategy (workflows list, workflow detail, runs)."
-        },
-        {
-          "path": "frontend/src/components/workflows/WorkflowForm.tsx",
-          "operation": "create",
-          "description": "Create a workflow create/edit form with required category + integration type, status selection, description, and integration config; compose existing UI components (do not edit read-only UI sources)."
-        },
-        {
-          "path": "frontend/src/components/workflows/WorkflowStatusControl.tsx",
-          "operation": "create",
-          "description": "Create a small control for changing workflow status (Draft/Active/Paused) with clear labels and save behavior; compose existing UI components (do not edit read-only UI sources)."
-        },
-        {
-          "path": "frontend/src/pages/WorkflowsPage.tsx",
-          "operation": "modify",
-          "description": "Wire workflow listing by selected client context (and/or a global view as designed), plus navigation into workflow detail and new workflow creation."
-        },
-        {
-          "path": "frontend/src/pages/WorkflowDetailPage.tsx",
-          "operation": "modify",
-          "description": "Wire workflow detail loading, editing, status changes, and integration setup UI integration (REQ-6), plus run history section (REQ-7)."
-        }
-      ]
-    },
-    {
-      "id": "REQ-5",
-      "summary": "Provide built-in workflow templates for Email Automation, Invoicing Automation, and Lead Generation Automation to prefill new workflow creation.",
-      "acceptanceCriteria": [
-        "Templates page lists at least three templates: Email Automation, Invoicing Automation, Lead Generation Automation.",
-        "Selecting a template starts the “New Workflow” flow with prefilled fields appropriate to that template.",
-        "Users can modify the prefilled fields before saving."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/data/workflowTemplates.ts",
-          "operation": "create",
-          "description": "Define the three built-in templates with prefilled name/description and suggested steps/config placeholders to feed into the new workflow form."
-        },
-        {
-          "path": "frontend/src/components/templates/TemplateCard.tsx",
-          "operation": "create",
-          "description": "Create a template card component used by Templates page to present each template and a select action; compose existing UI components (do not edit read-only UI sources)."
-        },
-        {
-          "path": "frontend/src/pages/TemplatesPage.tsx",
-          "operation": "modify",
-          "description": "Render the template list (three required) and wire selection to navigate into the New Workflow flow with form fields prefilled from the chosen template."
+          "description": "Create a dedicated in-app Not Found page that uses the authorization component’s Internet Identity auth state (via the existing auth context) to show a friendly message and a clear action to return to /auth when logged out or /dashboard when logged in. Verify the component's usage instructions before implementing."
         },
         {
           "path": "frontend/src/router.tsx",
           "operation": "modify",
-          "description": "Add/adjust a route for the New Workflow flow that can accept optional template selection state (without adding unrelated top-level pages)."
+          "description": "Wire the NotFoundPage into TanStack Router as the app’s not-found handling (router-level notFound component and/or a catch-all route) so unmatched paths render the in-app Not Found page instead of a generic router error, while preserving reachability of all existing routes."
         },
         {
-          "path": "frontend/src/components/workflows/WorkflowForm.tsx",
+          "path": "frontend/public/404.html",
+          "operation": "create",
+          "description": "Add a static-hosting-friendly 404 fallback page that forwards unknown direct URL paths back into the SPA (preserving the original path as a query/hash hint) so deep links and non-matching URLs resolve into the app’s routing flow instead of showing a generic “No page found” outside the app."
+        },
+        {
+          "path": "frontend/src/main.tsx",
           "operation": "modify",
-          "description": "Accept optional initial values (from Templates selection) and allow the user to edit prefilled fields before saving."
+          "description": "Add a small startup check to detect when the app was loaded via an external 404 fallback redirect (e.g., from frontend/public/404.html) and translate the preserved path hint into an in-app navigation target before React mounts, ensuring unknown paths and deep links reliably land in the SPA route flow."
         }
       ]
     },
     {
-      "id": "REQ-6",
-      "summary": "Implement a Workflow Setup UI that conditionally captures Webhook vs Custom Script configuration fields and persists them without executing external tools.",
+      "id": "REQ-11",
+      "summary": "Ensure the index route shows an explicit loading UI during Internet Identity initialization and only redirects once auth state is known.",
       "acceptanceCriteria": [
-        "Workflow form displays different configuration fields depending on integration type (Webhook vs Custom Script).",
-        "App clearly indicates that configurations are stored/managed and can be used as runbooks, but no external execution is required for saving.",
-        "All configuration fields persist and load correctly when revisiting a workflow."
+        "When the app is opened and auth is still initializing, the user sees an explicit loading UI (e.g., spinner + 'Loading…') rather than a blank page or Not Found.",
+        "After initialization completes, the user is redirected to /auth when unauthenticated or /dashboard when authenticated."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/workflows/integration/WebhookConfigFields.tsx",
+          "path": "frontend/src/pages/IndexRouteGatePage.tsx",
           "operation": "create",
-          "description": "Create the webhook configuration UI (URL, HTTP method, headers, sample payload) and serialize it into the workflow integrationConfig text in a user-readable way; compose existing UI components (do not edit read-only UI sources)."
+          "description": "Create an index (“/”) gate page that reads the authorization component’s Internet Identity initialization/auth state and renders a user-visible loading state while initializing, then performs the appropriate redirect (/auth or /dashboard) once the state is known. Verify the component's usage instructions before implementing."
         },
         {
-          "path": "frontend/src/components/workflows/integration/CustomScriptConfigFields.tsx",
-          "operation": "create",
-          "description": "Create the custom script configuration UI (script name, script body/pseudocode, required secrets placeholders) and serialize it into integrationConfig text; compose existing UI components (do not edit read-only UI sources)."
-        },
-        {
-          "path": "frontend/src/components/workflows/integration/IntegrationConfigHelp.tsx",
-          "operation": "create",
-          "description": "Add a visible note explaining configs are stored/managed as runbooks and are not executed by the canister; compose existing UI components (do not edit read-only UI sources)."
-        },
-        {
-          "path": "frontend/src/components/workflows/WorkflowForm.tsx",
+          "path": "frontend/src/router.tsx",
           "operation": "modify",
-          "description": "Wire conditional rendering of integration config fields by integration type, ensure values load from existing workflow integrationConfig, and ensure saved updates persist when revisiting."
-        }
-      ]
-    },
-    {
-      "id": "REQ-7",
-      "summary": "Add Runs/Logs UI to record manual workflow runs and view run history per workflow and globally.",
-      "acceptanceCriteria": [
-        "Users can create a run log entry for a selected workflow with status and notes.",
-        "Users can view a chronological list of runs for a workflow and a global runs view.",
-        "Run logs are scoped to the authenticated principal and linked to a workflow (and indirectly a client)."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/hooks/runs/useWorkflowRuns.ts",
-          "operation": "create",
-          "description": "Create react-query hooks for loading runs for a workflow and for creating/updating run entries, using the actor from useActor."
+          "description": "Update the index (“/”) route to render IndexRouteGatePage (instead of having no component) and adjust redirect logic so redirects occur only after auth initialization is complete, preventing blank/undefined states that look like missing pages."
         },
         {
-          "path": "frontend/src/components/runs/RunEntryForm.tsx",
-          "operation": "create",
-          "description": "Create a form to manually record a run (start time, end time optional, status, notes, optional output) for a selected workflow; compose existing UI components (do not edit read-only UI sources)."
-        },
-        {
-          "path": "frontend/src/components/runs/RunsList.tsx",
-          "operation": "create",
-          "description": "Create a chronological runs list component reusable for workflow detail and global runs view; compose existing UI components (do not edit read-only UI sources)."
-        },
-        {
-          "path": "frontend/src/pages/WorkflowDetailPage.tsx",
+          "path": "frontend/src/App.tsx",
           "operation": "modify",
-          "description": "Add a Runs section that shows run history for the workflow and provides a button/form to add a new run log entry."
-        },
-        {
-          "path": "frontend/src/pages/RunsPage.tsx",
-          "operation": "modify",
-          "description": "Wire the global runs view, allowing selection/filtering by workflow and displaying runs chronologically."
-        }
-      ]
-    },
-    {
-      "id": "REQ-8",
-      "summary": "Add search/filter/sort UX for Clients and Workflows (search by name; filter workflows by category/status; sort workflows by updatedAt).",
-      "acceptanceCriteria": [
-        "Clients list supports text search by client name.",
-        "Workflows list supports filtering by category and status.",
-        "Users can sort workflows by last updated (ascending/descending)."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/hooks/ui/useClientSearch.ts",
-          "operation": "create",
-          "description": "Add a small UI state hook for client search text (and optional debouncing) used by the clients list."
-        },
-        {
-          "path": "frontend/src/hooks/ui/useWorkflowFilters.ts",
-          "operation": "create",
-          "description": "Add UI state for workflow filters (category, status) and sort direction for updatedAt."
-        },
-        {
-          "path": "frontend/src/components/clients/ClientsTable.tsx",
-          "operation": "modify",
-          "description": "Wire client name search input and filter the rendered list client-side (or via query keys if preferred) while keeping UX responsive."
-        },
-        {
-          "path": "frontend/src/components/workflows/WorkflowsToolbar.tsx",
-          "operation": "create",
-          "description": "Create a toolbar component with category/status filters and updatedAt sort control for workflows; compose existing UI components (do not edit read-only UI sources)."
-        },
-        {
-          "path": "frontend/src/pages/WorkflowsPage.tsx",
-          "operation": "modify",
-          "description": "Wire workflow filtering by category/status and sorting by updatedAt ascending/descending."
-        }
-      ]
-    },
-    {
-      "id": "REQ-9",
-      "summary": "Apply a consistent professional theme (warm charcoal + amber accents; not blue/purple-dominant) across all pages using Tailwind and composed UI components.",
-      "acceptanceCriteria": [
-        "Theme is consistent across navigation, lists, forms, and detail views.",
-        "The chosen palette is not blue/purple-dominant unless required by the user (not requested here).",
-        "All pages have coherent layout, spacing, and readable typography."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/index.css",
-          "operation": "modify",
-          "description": "Update global Tailwind/CSS variables and base styles to a warm charcoal + amber accent theme, ensuring consistent typography and spacing across the app (no blue/purple-dominant palette)."
-        },
-        {
-          "path": "frontend/tailwind.config.js",
-          "operation": "modify",
-          "description": "Extend/adjust theme tokens (e.g., chart/sidebar/accent tokens) to align with warm charcoal + amber accents and ensure consistent styling across composed components."
-        },
-        {
-          "path": "frontend/public/assets/generated/automation-agency-logo.dim_512x512.png",
-          "operation": "create",
-          "description": "Add the generated logo asset to the public folder so it can be referenced by layout and auth landing."
-        },
-        {
-          "path": "frontend/public/assets/generated/automation-hero.dim_1600x900.png",
-          "operation": "create",
-          "description": "Add the generated hero illustration asset to the public folder so it can be referenced by the unauthenticated landing."
-        },
-        {
-          "path": "frontend/public/assets/generated/category-icons-set.dim_768x256.png",
-          "operation": "create",
-          "description": "Add the generated category icons asset to the public folder so it can be referenced by the Templates page."
-        },
-        {
-          "path": "frontend/src/pages/AuthLandingPage.tsx",
-          "operation": "modify",
-          "description": "Wire the hero illustration (frontend/public/assets/generated/automation-hero.dim_1600x900.png) and logo (frontend/public/assets/generated/automation-agency-logo.dim_512x512.png) into the sign-in landing in a cohesive, professional layout."
-        },
-        {
-          "path": "frontend/src/components/layout/AppLayout.tsx",
-          "operation": "modify",
-          "description": "Apply consistent header/sidebar styling and include the logo (frontend/public/assets/generated/automation-agency-logo.dim_512x512.png) to reinforce branding across authenticated pages."
-        },
-        {
-          "path": "frontend/src/pages/TemplatesPage.tsx",
-          "operation": "modify",
-          "description": "Use the category icons image (frontend/public/assets/generated/category-icons-set.dim_768x256.png) to visually distinguish the three templates while staying consistent with the global theme."
+          "description": "Ensure router context updates remain consistent for initialization vs authenticated/unauthenticated states so IndexRouteGatePage and NotFoundPage can reliably determine when to show loading vs redirect, using the existing Internet Identity status from the authorization/auth context. Verify the component's usage instructions before implementing."
         }
       ]
     }

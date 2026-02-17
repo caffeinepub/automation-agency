@@ -1,11 +1,12 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 3,
+  "projectStateVersion": 5,
   "summary": "Build “Automation Agency”, a platform that helps businesses set up AI-powered automation workflows (e.g., email automation, invoicing, lead generation) using integrations like Zapier or custom scripts.",
   "architectural_notes": [],
-  "known_issues": [],
-  "isFixRequest": false,
-  "imageRequirements": "## Required Images\n- Minimal geometric logo mark with interlocking nodes and lines, warm charcoal + amber accents (automation-agency-logo.dim_512x512.png)\n- Wide hero illustration of abstract workflow blocks connected by arrows on an off-white background, charcoal and amber palette (automation-hero.dim_1600x900.png)\n- Set of three simple monochrome category icons: email, invoice, lead funnel (category-icons-set.dim_768x256.png)",
+  "known_issues": [
+    "App preview/production shows “No page found” (likely routing/hosting misconfiguration) after deployment."
+  ],
+  "isFixRequest": true,
   "existing_features": [
     {
       "id": "feature-create-the-core-app-ia-and-navigation-for-an-automation-agency-platform-with-pages-for-dashboard-clients-workflows-workflow-templates-email-automation-invoicing-automation-lead-generation-automation-runs-logs-and-settings",
@@ -76,6 +77,22 @@
       "title": "Add a consistent, distinctive visual theme for the app (colors, typography, spacing, and component styling) suitable for a professional automation consultancy; apply it across all pages using Tailwind + existing UI components (compose, do not edit read-only UI sources).",
       "reqIds": [
         "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-client-side-routing-so-the-deployed-app-does-not-show-a-generic-no-page-found-screen-when-loading-the-root-url-or-when-navigating-to-any-non-matching-url-path-instead-unknown-paths-must-reliably-resolve-to-the-correct-in-app-route-flow-redirect-to-auth-when-logged-out-redirect-to-dashboard-when-logged-in-or-show-a-friendly-in-app-not-found-page-with-a-way-to-return-to-a-valid-route",
+      "title": "Fix client-side routing so the deployed app does not show a generic “No page found” screen when loading the root URL or when navigating to any non-matching URL path; instead, unknown paths must reliably resolve to the correct in-app route flow (redirect to /auth when logged out, redirect to /dashboard when logged in, or show a friendly in-app Not Found page with a way to return to a valid route).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-index-route-renders-a-user-visible-loading-state-while-internet-identity-login-status-is-still-initializing-and-only-performs-redirects-once-the-authentication-state-is-known-to-avoid-blank-undefined-states-that-can-be-perceived-as-a-missing-page",
+      "title": "Ensure the index (\"/\") route renders a user-visible loading state while Internet Identity login status is still initializing, and only performs redirects once the authentication state is known, to avoid blank/undefined states that can be perceived as a missing page.",
+      "reqIds": [
+        "REQ-11"
       ],
       "version": 1
     }

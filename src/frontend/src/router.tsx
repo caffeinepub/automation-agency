@@ -2,7 +2,8 @@ import {
   createRootRouteWithContext,
   createRoute,
   Outlet,
-  redirect
+  redirect,
+  notFound
 } from '@tanstack/react-router';
 import { AppLayout } from './components/layout/AppLayout';
 import { AuthLandingPage } from './pages/AuthLandingPage';
@@ -14,6 +15,8 @@ import { WorkflowDetailPage } from './pages/WorkflowDetailPage';
 import { TemplatesPage } from './pages/TemplatesPage';
 import { RunsPage } from './pages/RunsPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { IndexRouteGatePage } from './pages/IndexRouteGatePage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import type { Status } from './hooks/useInternetIdentity';
 
 interface RouterContext {
@@ -22,7 +25,8 @@ interface RouterContext {
 }
 
 const rootRoute = createRootRouteWithContext<RouterContext>()({
-  component: () => <Outlet />
+  component: () => <Outlet />,
+  notFoundComponent: NotFoundPage
 });
 
 const authLandingRoute = createRoute({
@@ -45,13 +49,7 @@ const appLayoutRoute = createRoute({
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  beforeLoad: ({ context }) => {
-    if (!context.isAuthenticated && context.loginStatus !== 'initializing') {
-      throw redirect({ to: '/auth' });
-    } else if (context.isAuthenticated) {
-      throw redirect({ to: '/dashboard' });
-    }
-  }
+  component: IndexRouteGatePage
 });
 
 const dashboardRoute = createRoute({

@@ -1,8 +1,8 @@
 {
   "frontend/src/index.css": "Global styles with warm charcoal + amber OKLCH color system for light and dark modes, custom font stack with Inter, and Tailwind base configuration.",
   "frontend/tailwind.config.js": "Tailwind configuration extended with warm charcoal + amber color tokens, Inter font family, custom shadows, and animation utilities.",
-  "frontend/src/App.tsx": "Root application component that creates router at module level with initial context, updates context on auth changes, and wraps with ThemeProvider and Toaster.",
-  "frontend/src/router.tsx": "Hash-based router configuration with authentication guards, defining all app routes (auth landing, dashboard, clients, workflows, templates, runs, settings) and layout structure.",
+  "frontend/src/App.tsx": "Root application component that creates hash-based router with auth context, updates context on auth state changes, and wraps with ThemeProvider and Toaster.",
+  "frontend/src/router.tsx": "Hash-based router configuration with authentication guards, all app routes, NotFoundPage as the notFoundComponent on rootRoute, and IndexRouteGatePage as the index route component.",
   "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including user profiles, clients, workflows, and runs with proper invalidation strategies.",
   "frontend/src/pages/AuthLandingPage.tsx": "Unauthenticated landing page with hero section, login button using Internet Identity, and generated hero image.",
   "frontend/src/components/auth/ProfileSetupModal.tsx": "Modal dialog for first-time user profile setup that prevents closing via onInteractOutside instead of hideClose prop.",
@@ -25,5 +25,9 @@
   "frontend/src/pages/RunsPage.tsx": "Runs and logs page with client and workflow filters to view execution history.",
   "frontend/src/components/runs/RunsList.tsx": "Chronological list of workflow runs using RunStatus enum for status comparisons and badge variants.",
   "frontend/src/components/runs/RunEntryForm.tsx": "Form for manually logging workflow runs using RunStatus enum values from backend instead of string literals.",
-  "frontend/src/pages/SettingsPage.tsx": "Settings page for profile management (name editing) and account actions (sign out)."
+  "frontend/src/pages/SettingsPage.tsx": "Settings page for profile management (name editing) and account actions (sign out).",
+  "frontend/src/pages/IndexRouteGatePage.tsx": "Index route gate page that shows a loading spinner during Internet Identity initialization and redirects to /dashboard when authenticated or /auth when not authenticated once initialization completes, deriving isAuthenticated from the identity property.",
+  "frontend/src/pages/NotFoundPage.tsx": "Dedicated 404 Not Found page with friendly error message and a button to return to /dashboard (when authenticated) or /auth (when not authenticated), deriving isAuthenticated from the identity property.",
+  "frontend/public/404.html": "Static 404 fallback page that captures unknown paths and redirects them into the SPA's hash routing system to enable deep linking and prevent generic \"No page found\" errors.",
+  "frontend/src/main.tsx": "Application entry point with React Query and Internet Identity providers, plus startup logic to handle 404 fallback redirects from static hosting."
 }

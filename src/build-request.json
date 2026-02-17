@@ -1,190 +1,57 @@
 {
   "kind": "build_request",
-  "title": "Automation Agency: Client onboarding + automation workflow management",
+  "title": "Fix deployed app showing “No page found” (routing fallback + index handling)",
   "projectName": "Automation Agency",
-  "priority": "normal",
+  "priority": "high",
   "requirements": [
     {
-      "id": "REQ-1",
-      "text": "Create the core app IA and navigation for an “Automation Agency” platform with pages for: Dashboard, Clients, Workflows, Workflow Templates (Email Automation, Invoicing Automation, Lead Generation Automation), Runs/Logs, and Settings.",
+      "id": "REQ-10",
+      "text": "Fix client-side routing so the deployed app does not show a generic “No page found” screen when loading the root URL or when navigating to any non-matching URL path; instead, unknown paths must reliably resolve to the correct in-app route flow (redirect to /auth when logged out, redirect to /dashboard when logged in, or show a friendly in-app Not Found page with a way to return to a valid route).",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-1"
+          "msg-6"
         ],
         "quotes": [
-          "Build me Automation Agency: Many businesses want to use AI and automation but don't know how. You can set up workflows (using tools like Zapier or custom scripts) to automate their email, invoicing, or lead generation."
+          "It is showing no page found"
         ]
       },
       "acceptanceCriteria": [
-        "App has a clear navigation structure with routes/pages for Dashboard, Clients, Workflows, Templates, Runs/Logs, and Settings.",
-        "All user-facing text is in English."
+        "Opening the production/preview app at the base URL loads the app and routes the user to the appropriate page (Auth landing when logged out, Dashboard when logged in) without showing “No page found”.",
+        "Navigating to an invalid URL path (e.g., /some/unknown/path) does not strand the user on a generic router error; the user is redirected to a valid route OR shown a dedicated in-app Not Found page with a button/link to return to /auth or /dashboard depending on auth state.",
+        "All existing defined routes (/auth, /dashboard, /clients, /clients/:clientId, /workflows, /workflows/:clientId/:workflowId, /templates, /runs, /settings) remain reachable via the sidebar/links and by direct navigation (deep links) without hitting “No page found”."
       ]
     },
     {
-      "id": "REQ-2",
-      "text": "Implement Internet Identity sign-in and sign-out, and restrict all app data (clients, workflows, runs/logs) to the authenticated user (principal).",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "Build me Automation Agency..."
-        ]
-      },
-      "acceptanceCriteria": [
-        "Unauthenticated users see a sign-in prompt and cannot access app data.",
-        "Authenticated users only see and can mutate their own records (scoped by principal).",
-        "Sign-out clears the session and returns user to the sign-in prompt/landing."
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "text": "Add backend data models and CRUD APIs for managing Clients (e.g., name, contact email, notes, createdAt, updatedAt).",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "Many businesses want to use AI and automation but don't know how."
-        ]
-      },
-      "acceptanceCriteria": [
-        "Users can create, list, view, update, and archive/delete clients.",
-        "Client list is scoped to the authenticated principal.",
-        "UI shows validation errors for missing required fields (at least client name)."
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "text": "Add backend data models and CRUD APIs for managing Workflows linked to a Client, including: name, category (Email Automation | Invoicing Automation | Lead Generation Automation), status (Draft | Active | Paused), description, integration type (Webhook | Custom Script), integration config (stored as text fields), createdAt, updatedAt.",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "set up workflows ... to automate their email, invoicing, or lead generation.",
-          "using tools like Zapier or custom scripts"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Users can create, list, view, edit, and change status (Draft/Active/Paused) for workflows.",
-        "Each workflow is associated with exactly one client.",
-        "Workflow category and integration type are required fields."
-      ]
-    },
-    {
-      "id": "REQ-5",
-      "text": "Provide built-in Workflow Templates for the three requested categories (Email Automation, Invoicing Automation, Lead Generation Automation) that users can select to prefill a new workflow (name, description, suggested steps/config placeholders).",
+      "id": "REQ-11",
+      "text": "Ensure the index (\"/\") route renders a user-visible loading state while Internet Identity login status is still initializing, and only performs redirects once the authentication state is known, to avoid blank/undefined states that can be perceived as a missing page.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-1"
+          "msg-6"
         ],
         "quotes": [
-          "automate their email, invoicing, or lead generation."
+          "It is showing no page found"
         ]
       },
       "acceptanceCriteria": [
-        "Templates page lists at least three templates: Email Automation, Invoicing Automation, Lead Generation Automation.",
-        "Selecting a template starts the “New Workflow” flow with prefilled fields appropriate to that template.",
-        "Users can modify the prefilled fields before saving."
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "text": "Implement a “Workflow Setup” UI that captures integration details for (a) Webhook-based automations (e.g., external webhook URL, HTTP method, headers, sample payload) and (b) Custom Script automations (script name, script body/pseudocode, required secrets as placeholders), without executing external tools from the canister.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "using tools like Zapier or custom scripts"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Workflow form displays different configuration fields depending on integration type (Webhook vs Custom Script).",
-        "App clearly indicates that configurations are stored/managed and can be used as runbooks, but no external execution is required for saving.",
-        "All configuration fields persist and load correctly when revisiting a workflow."
-      ]
-    },
-    {
-      "id": "REQ-7",
-      "text": "Add a “Runs/Logs” feature that lets users manually record a workflow run (e.g., start time, end time, status: Success/Failed, notes, and optional output text) and view run history per workflow and across all workflows.",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "set up workflows ... to automate"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Users can create a run log entry for a selected workflow with status and notes.",
-        "Users can view a chronological list of runs for a workflow and a global runs view.",
-        "Run logs are scoped to the authenticated principal and linked to a workflow (and indirectly a client)."
-      ]
-    },
-    {
-      "id": "REQ-8",
-      "text": "Add search/filter/sort UX for Clients and Workflows (e.g., text search by name, filter by workflow category and status, sort by updatedAt).",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "Many businesses want to use AI and automation but don't know how."
-        ]
-      },
-      "acceptanceCriteria": [
-        "Clients list supports text search by client name.",
-        "Workflows list supports filtering by category and status.",
-        "Users can sort workflows by last updated (ascending/descending)."
-      ]
-    },
-    {
-      "id": "REQ-9",
-      "text": "Add a consistent, distinctive visual theme for the app (colors, typography, spacing, and component styling) suitable for a professional automation consultancy; apply it across all pages using Tailwind + existing UI components (compose, do not edit read-only UI sources).",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "Build me Automation Agency"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Theme is consistent across navigation, lists, forms, and detail views.",
-        "The chosen palette is not blue/purple-dominant unless required by the user (not requested here).",
-        "All pages have coherent layout, spacing, and readable typography."
+        "When the app is opened and auth is still initializing, the user sees an explicit loading UI (e.g., spinner + 'Loading…') rather than a blank page or Not Found.",
+        "After initialization completes, the user is redirected to /auth when unauthenticated or /dashboard when authenticated."
       ]
     }
   ],
   "constraints": [
-    "Backend must remain a single Motoko actor (no additional backend services).",
-    "Do not edit files under frontend/src/components/ui (compose these components instead).",
-    "Do not rely on third-party auth providers; only Internet Identity is allowed.",
-    "Do not implement actual Zapier execution or external script execution from the canister; store configuration and run logs only."
+    "Do not modify files under frontend/src/components/ui or any other paths listed in frontend.immutablePaths.",
+    "Keep the backend as a single Motoko actor in backend/main.mo; this fix should not require backend schema changes.",
+    "All user-facing text must be in English."
   ],
   "nonGoals": [
-    "Building real-time updates (e.g., websockets) for run status.",
-    "Direct integrations with Zapier/Google/Microsoft APIs requiring OAuth.",
-    "Executing arbitrary user-provided code/scripts on the backend.",
-    "Payments, billing, or invoicing collection within the app itself."
+    "Adding new product features beyond routing resiliency and a Not Found/fallback experience.",
+    "Changing authentication provider (must remain Internet Identity).",
+    "Introducing server-side rendering or a new framework."
   ],
   "imageRequirements": {
-    "required": [
-      "Minimal geometric logo mark with interlocking nodes and lines, warm charcoal + amber accents (automation-agency-logo.dim_512x512.png)",
-      "Wide hero illustration of abstract workflow blocks connected by arrows on an off-white background, charcoal and amber palette (automation-hero.dim_1600x900.png)",
-      "Set of three simple monochrome category icons: email, invoice, lead funnel (category-icons-set.dim_768x256.png)"
-    ],
+    "required": [],
     "edits": []
   }
 }
